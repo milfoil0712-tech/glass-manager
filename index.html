@@ -8,11 +8,15 @@
 
 <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <meta name="apple-mobile-web-app-capable" content="yes">
 
-<title>ガラス施工管理</title>
+<meta name="apple-mobile-web-app-title" content="現場状況">
+
+<meta name="theme-color" content="#172638">
+
+<title>現場状況</title>
 
 <style>
 
@@ -20,207 +24,431 @@
 
 body{
 
-margin:0;background:#eef1f5;
+ margin:0;
 
-font-family:-apple-system,BlinkMacSystemFont,sans-serif;
+ background:#edf1f5;
 
-color:#202b38;
+ color:#172638;
+
+ font-family:-apple-system,BlinkMacSystemFont,sans-serif;
+
+ padding-bottom:40px;
 
 }
 
 header{
 
-background:#182b40;color:white;
+ background:#172638;
 
-padding:20px 16px;
+ color:white;
 
-font-size:22px;font-weight:bold;
-
-}
-
-main{max-width:1000px;margin:auto;padding:12px}
-
-section{
-
-background:white;border-radius:12px;
-
-padding:14px;margin-bottom:12px;
-
-box-shadow:0 2px 6px #0000000a;
+ padding:24px 16px;
 
 }
 
-h2{font-size:17px;margin:0 0 12px}
+header h1{
 
-label{font-size:12px;color:#657080;display:block;margin-bottom:4px}
+ margin:0;
+
+ font-size:25px;
+
+ letter-spacing:3px;
+
+}
+
+header small{color:#b7c8da}
+
+main{
+
+ max-width:900px;
+
+ margin:auto;
+
+ padding:12px;
+
+}
+
+.card{
+
+ background:white;
+
+ border-radius:12px;
+
+ padding:14px;
+
+ margin-bottom:12px;
+
+ box-shadow:0 2px 7px #0000000c;
+
+}
+
+h2{
+
+ font-size:17px;
+
+ margin:0 0 12px;
+
+}
 
 input,select,textarea,button{
 
-font:inherit;font-size:16px;
+ font:inherit;
+
+ border-radius:8px;
 
 }
 
 input,select,textarea{
 
-width:100%;padding:10px;
+ width:100%;
 
-border:1px solid #cbd2db;
+ border:1px solid #cbd5e1;
 
-border-radius:7px;background:white;
+ padding:11px;
 
-margin-bottom:10px;
+ background:white;
+
+ color:#172638;
+
+ margin-bottom:10px;
+
+ font-size:16px;
 
 }
 
 button{
 
-border:0;border-radius:8px;
+ border:0;
 
-padding:12px;background:#1765bc;
+ padding:12px;
 
-color:white;font-weight:bold;
+ font-weight:bold;
 
-cursor:pointer;
+ background:#245e9b;
+
+ color:white;
+
+ cursor:pointer;
 
 }
 
+button.gray{background:#64748b}
+
+button.red{background:#c43b3b}
+
+button.green{background:#16834a}
+
+button.light{
+
+ background:#e5edf5;
+
+ color:#23415f;
+
+}
+
+.row{
+
+ display:flex;
+
+ gap:8px;
+
+ align-items:center;
+
+}
+
+.row>*{flex:1;min-width:0}
+
+.row select{margin:0}
+
 .full{width:100%}
 
-.gray{background:#657586}
+label{
 
-.danger{background:#b93333}
+ display:block;
 
-.grid{
+ font-size:13px;
 
-display:grid;grid-template-columns:1fr 1fr;
+ font-weight:bold;
 
-gap:10px;
+ margin-bottom:5px;
 
 }
 
 .stats{
 
-display:grid;grid-template-columns:repeat(3,1fr);
+ display:grid;
 
-gap:8px;text-align:center;
+ grid-template-columns:repeat(3,1fr);
+
+ gap:8px;
 
 }
 
-.stat{background:#f4f6f8;padding:10px;border-radius:8px;font-size:12px}
+.stat{
 
-.stat b{display:block;font-size:25px}
+ text-align:center;
 
-.red{color:#e53935}
+ border-radius:9px;
 
-.orange{color:#e89516}
+ padding:12px 4px;
 
-.green{color:#219653}
+}
 
-.legend{
+.stat b{
 
-display:flex;gap:12px;flex-wrap:wrap;
+ display:block;
 
-font-size:12px;margin:10px 0;
+ font-size:26px;
+
+}
+
+.pending{background:#fee2e2;color:#b91c1c}
+
+.partial{background:#fef3c7;color:#92600b}
+
+.done{background:#dcfce7;color:#15803d}
+
+.tabs{
+
+ display:flex;
+
+ gap:8px;
+
+ margin-bottom:12px;
+
+}
+
+.tabs button{flex:1}
+
+.hidden{display:none!important}
+
+.note{
+
+ font-size:12px;
+
+ color:#64748b;
+
+ line-height:1.6;
+
+}
+
+.planScroll{
+
+ overflow:auto;
+
+ background:#e3e7eb;
+
+ border-radius:8px;
+
+ max-height:75vh;
+
+}
+
+#plan{
+
+ position:relative;
+
+ width:100%;
+
+ line-height:0;
 
 }
 
 #drawing{
 
-position:relative;width:100%;
+ width:100%;
 
-line-height:0;background:#f4f4f4;
-
-}
-
-#plan{width:100%;height:auto;display:block}
-
-.pin{
-
-position:absolute;transform:translate(-50%,-50%);
-
-padding:6px 8px;font-size:12px;
-
-border:2px solid white;border-radius:6px;
-
-box-shadow:0 1px 5px #0006;
-
-white-space:nowrap;line-height:1.2;
+ display:block;
 
 }
 
-.pending{background:#e53935}
+.marker{
 
-.working{background:#e89516}
+ position:absolute;
 
-.done{background:#219653}
+ transform:translate(-50%,-50%);
 
-.scroll{overflow-x:auto}
+ border:2px solid white;
+
+ border-radius:6px;
+
+ padding:5px 8px;
+
+ font-size:12px;
+
+ line-height:1.2;
+
+ box-shadow:0 2px 6px #0006;
+
+ white-space:nowrap;
+
+ z-index:2;
+
+}
+
+.marker.pending{background:#dc2626;color:white}
+
+.marker.partial{background:#eab308;color:#171717}
+
+.marker.done{background:#16a34a;color:white}
+
+.legend{
+
+ display:flex;
+
+ flex-wrap:wrap;
+
+ gap:12px;
+
+ font-size:12px;
+
+ margin:10px 0;
+
+}
+
+.photo{
+
+ width:100%;
+
+ max-height:350px;
+
+ object-fit:contain;
+
+ background:#f1f5f9;
+
+ border-radius:8px;
+
+}
+
+.photoBox{
+
+ margin:10px 0;
+
+}
+
+.photoBox button{
+
+ font-size:12px;
+
+ padding:7px;
+
+ margin-top:4px;
+
+}
 
 table{
 
-border-collapse:collapse;width:100%;
+ width:100%;
 
-font-size:13px;white-space:nowrap;
+ border-collapse:collapse;
+
+ font-size:13px;
+
+ white-space:nowrap;
 
 }
 
 th,td{
 
-padding:11px 9px;border-bottom:1px solid #ddd;
+ padding:12px 8px;
 
-text-align:left;
+ border-bottom:1px solid #dde3ea;
 
-}
-
-th{background:#e9eff5}
-
-td button{font-size:12px;padding:7px}
-
-#editor{
-
-display:none;position:fixed;inset:0;
-
-background:#0008;z-index:100;
-
-overflow:auto;padding:15px;
+ text-align:center;
 
 }
 
-.modal{
+th{
 
-max-width:600px;margin:15px auto;
+ background:#172638;
 
-background:white;padding:18px;
-
-border-radius:14px;
+ color:white;
 
 }
 
-#photos{
+td:first-child{
 
-display:grid;grid-template-columns:1fr 1fr;
-
-gap:8px;margin:8px 0;
+ font-weight:bold;
 
 }
 
-#photos img{width:100%;border-radius:8px}
+.tableScroll{overflow-x:auto}
 
-.photo{position:relative}
+.status{
 
-.photo button{
+ border-radius:5px;
 
-position:absolute;right:5px;top:5px;
+ padding:5px 7px;
 
-background:#a22;padding:6px;
+ font-size:11px;
+
+ font-weight:bold;
 
 }
 
-.actions{display:flex;gap:8px;margin-top:10px}
+#modal{
 
-.actions button{flex:1}
+ position:fixed;
 
-.note{font-size:12px;color:#758090;line-height:1.6}
+ inset:0;
+
+ background:#0009;
+
+ z-index:100;
+
+ overflow-y:auto;
+
+ padding:20px 10px;
+
+}
+
+.dialog{
+
+ background:white;
+
+ border-radius:14px;
+
+ max-width:600px;
+
+ padding:18px;
+
+ margin:auto;
+
+}
+
+.dialog h2{font-size:20px}
+
+textarea{min-height:75px}
+
+#addMode{
+
+ background:#fff3cd;
+
+ color:#785700;
+
+ padding:10px;
+
+ border-radius:8px;
+
+ margin-bottom:10px;
+
+ font-size:13px;
+
+}
+
+.empty{
+
+ padding:35px 10px;
+
+ text-align:center;
+
+ color:#64748b;
+
+ background:#f3f5f7;
+
+ border-radius:8px;
+
+}
 
 </style>
 
@@ -228,95 +456,201 @@ background:#a22;padding:6px;
 
 <body>
 
-<header>ガラス施工管理</header>
+<header>
+
+<h1>現場状況</h1>
+
+<small>FIELD MANAGEMENT</small>
+
+</header>
 
 <main>
 
-<section>
+<div class="card">
 
 <label>現場名</label>
 
-<input id="project" placeholder="〇〇新築工事">
+<div class="row">
 
-<label>図面名・階数</label>
+<select id="siteSelect" onchange="changeSite()"></select>
 
-<input id="floor" placeholder="1F 平面図">
+<button onclick="addSite()">＋ 新規現場</button>
 
-</section>
+</div>
 
-<section>
+<div class="row" style="margin-top:8px">
 
-<h2>施工状況</h2>
+<button class="light" onclick="renameSite()">現場名変更</button>
+
+<button class="light" onclick="deleteSite()">現場削除</button>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>施工進捗</h2>
 
 <div class="stats">
 
-<div class="stat red">未施工<b id="pendingCount">0</b></div>
+<div class="stat pending">
 
-<div class="stat orange">施工途中<b id="workingCount">0</b></div>
+<b id="pendingCount">0</b>
 
-<div class="stat green">施工済み<b id="doneCount">0</b></div>
+未施工
 
 </div>
 
-</section>
+<div class="stat partial">
 
-<section>
+<b id="partialCount">0</b>
 
-<h2>施工管理図面</h2>
+一部施工
 
-<label>元の図面を登録</label>
+</div>
 
-<input type="file" id="planInput" accept="image/*">
+<div class="stat done">
 
-<button class="full" id="addMode" onclick="toggleAdd()">
+<b id="doneCount">0</b>
 
-＋ 図面に建具位置を登録
+施工完了
+
+</div>
+
+</div>
+
+<p id="progress" class="note"></p>
+
+</div>
+
+<div class="tabs">
+
+<button id="planTab" onclick="showTab('plan')">図面・施工状況</button>
+
+<button id="listTab" class="light" onclick="showTab('list')">ガラス寸法一覧</button>
+
+</div>
+
+<section id="planSection">
+
+<div class="card">
+
+<h2>現場図面</h2>
+
+<div class="row">
+
+<button onclick="document.getElementById('drawingInput').click()">
+
+図面登録・変更
 
 </button>
 
-<div class="legend">
+<button class="green" onclick="startAdd()">
 
-<span class="red">● 未施工</span>
+＋ 建具追加
 
-<span class="orange">● 施工途中</span>
-
-<span class="green">● 施工済み</span>
+</button>
 
 </div>
 
-<p class="note" id="guide">
+<input type="file" id="drawingInput"
 
-図面を登録してから建具位置を追加してください。
+ accept="image/*" class="hidden"
+
+ onchange="uploadDrawing(event)">
+
+<div class="legend">
+
+<span>🔴 未施工</span>
+
+<span>🟡 一部施工</span>
+
+<span>🟢 完了</span>
+
+</div>
+
+<div id="addMode" class="hidden">
+
+図面上の建具位置をタップしてください。
+
+<button class="gray" onclick="cancelAdd()">取消</button>
+
+</div>
+
+<div id="emptyDrawing" class="empty">
+
+図面が登録されていません
+
+</div>
+
+<div class="planScroll">
+
+<div id="plan" class="hidden" onclick="planClick(event)">
+
+<img id="drawing" alt="現場図面">
+
+<div id="markers"></div>
+
+</div>
+
+</div>
+
+<div class="row" style="margin-top:10px">
+
+<button class="light" onclick="zoom(-25)">－ 縮小</button>
+
+<button class="light" onclick="zoom(25)">＋ 拡大</button>
+
+<button class="light" onclick="resetZoom()">等倍</button>
+
+</div>
+
+<p class="note">
+
+図面上の建具番号をタップすると、寸法・施工状況・現場写真を確認できます。
 
 </p>
-
-<div id="drawing">
-
-<img id="plan" alt="" hidden>
-
-<div id="pins"></div>
 
 </div>
 
 </section>
 
-<section>
+<section id="listSection" class="hidden">
+
+<div class="card">
 
 <h2>ガラス寸法一覧</h2>
 
-<select id="filter" onchange="render()">
+<div class="row">
 
-<option value="all">すべて表示</option>
+<button class="green" onclick="openEditor()">＋ ガラス登録</button>
 
-<option value="pending">未施工のみ</option>
+<button class="gray" onclick="exportCSV()">CSV出力</button>
 
-<option value="working">施工途中のみ</option>
+</div>
 
-<option value="done">施工済みのみ</option>
+<div style="margin:12px 0">
+
+<input id="search" placeholder="建具番号・場所で検索"
+
+ oninput="renderList()">
+
+<select id="filter" onchange="renderList()">
+
+<option value="all">すべての施工状況</option>
+
+<option value="pending">未施工</option>
+
+<option value="partial">一部施工</option>
+
+<option value="done">施工完了</option>
 
 </select>
 
-<div class="scroll">
+</div>
+
+<div class="tableScroll">
 
 <table>
 
@@ -324,145 +658,171 @@ background:#a22;padding:6px;
 
 <tr>
 
-<th>符号</th>
+<th>建具番号</th>
 
-<th>状態</th>
+<th>場所</th>
 
 <th>内寸 W×H</th>
 
 <th>原寸 W×H</th>
 
-<th>ガラス</th>
+<th>ガラス種類</th>
 
 <th>枚数</th>
 
-<th>詳細</th>
+<th>施工状況</th>
+
+<th>編集</th>
 
 </tr>
 
 </thead>
 
-<tbody id="list"></tbody>
+<tbody id="listBody"></tbody>
 
 </table>
 
 </div>
 
+<p class="note" id="total"></p>
+
 <p class="note">寸法単位：mm</p>
-
-</section>
-
-<section>
-
-<h2>データ管理</h2>
-
-<div class="actions">
-
-<button onclick="exportData()">バックアップ</button>
-
-<button class="gray" onclick="document.getElementById('restore').click()">復元</button>
 
 </div>
 
-<input id="restore" type="file" accept=".json" hidden style="display:none">
+</section>
+
+<div class="card">
+
+<h2>データ管理</h2>
+
+<div class="row">
+
+<button class="light" onclick="backup()">バックアップ</button>
+
+<button class="light" onclick="document.getElementById('restoreInput').click()">
+
+データ復元
+
+</button>
+
+</div>
+
+<input type="file" id="restoreInput"
+
+ accept=".json" class="hidden"
+
+ onchange="restore(event)">
 
 <p class="note">
 
-入力内容はこの端末のブラウザに保存されます。
+データは使用中の端末に保存されます。
 
-定期的にバックアップしてください。
+機種変更やブラウザデータ削除に備えて、バックアップしてください。
 
 </p>
 
-</section>
+</div>
 
 </main>
 
-<div id="editor">
+<div id="modal" class="hidden">
 
-<div class="modal">
+<div class="dialog">
 
-<h2>建具・ガラス詳細</h2>
+<h2 id="editorTitle">建具登録</h2>
 
-<label>建具符号</label>
+<label>建具番号</label>
 
-<input id="mark" placeholder="AD1">
+<input id="number" placeholder="例：AD1、AW2">
+
+<label>階数・施工場所</label>
+
+<input id="place" placeholder="例：1F 正面入口">
 
 <label>施工状況</label>
 
 <select id="status">
 
-<option value="pending">未施工</option>
+<option value="pending">🔴 未施工</option>
 
-<option value="working">施工途中</option>
+<option value="partial">🟡 一部施工</option>
 
-<option value="done">施工済み</option>
+<option value="done">🟢 施工完了</option>
 
 </select>
 
-<h2>ガラス内寸（mm）</h2>
+<label>ガラス内寸（mm）</label>
 
-<div class="grid">
+<div class="row">
 
-<div><label>W</label><input id="iw" type="number" min="0"></div>
+<input id="innerW" type="number" min="1"
 
-<div><label>H</label><input id="ih" type="number" min="0"></div>
+ inputmode="numeric" placeholder="W">
 
-</div>
+<input id="innerH" type="number" min="1"
 
-<h2>ガラス原寸（mm）</h2>
-
-<div class="grid">
-
-<div><label>W</label><input id="gw" type="number" min="0"></div>
-
-<div><label>H</label><input id="gh" type="number" min="0"></div>
+ inputmode="numeric" placeholder="H">
 
 </div>
 
-<div class="grid">
+<label>ガラス原寸（mm）</label>
 
-<div>
+<div class="row">
 
-<label>ガラス種類</label>
+<input id="glassW" type="number" min="1"
 
-<input id="glass" placeholder="FL・TP・PW・Low-E">
+ inputmode="numeric" placeholder="W">
 
-</div>
+<input id="glassH" type="number" min="1"
 
-<div>
-
-<label>厚さ（mm）</label>
-
-<input id="thick" type="number" step="0.1">
+ inputmode="numeric" placeholder="H">
 
 </div>
 
-</div>
+<label>ガラス種類・厚さ</label>
+
+<input id="glassType" placeholder="例：FL5、網入6.8、複層">
 
 <label>枚数</label>
 
-<input id="qty" type="number" min="1" value="1">
+<input id="quantity" type="number" min="1" value="1">
 
-<label>備考・施工注意事項</label>
+<label>備考</label>
 
-<textarea id="memo" rows="3" placeholder="未入荷・足場必要など"></textarea>
+<textarea id="memo" placeholder="未施工理由・手配状況・注意事項など"></textarea>
 
-<h2>現場写真</h2>
+<label>現場写真</label>
 
-<input id="photoInput" type="file" accept="image/*" multiple>
+<input type="file" id="photoInput"
 
-<div id="photos"></div>
+ accept="image/*" multiple
 
-<button class="full" onclick="saveItem()">保存する</button>
+ onchange="addPhotos(event)">
 
-<div class="actions">
+<div id="photoList"></div>
+
+<button id="moveButton" class="light full"
+
+ onclick="moveMarker()" style="margin:10px 0">
+
+図面上の位置を設定・変更
+
+</button>
+
+<div class="row">
 
 <button class="gray" onclick="closeEditor()">閉じる</button>
 
-<button class="danger" id="deleteBtn" onclick="deleteItem()">削除</button>
+<button class="green" onclick="saveEditor()">保存</button>
 
 </div>
+
+<button id="deleteButton" class="red full"
+
+ style="margin-top:10px"
+
+ onclick="deleteItem()">この建具を削除</button>
 
 </div>
 
@@ -470,643 +830,1093 @@ background:#a22;padding:6px;
 
 <script>
 
-const $=id=>document.getElementById(id);
+const $ = id => document.getElementById(id);
 
-let data={
-
-project:"",
-
-floor:"",
-
-plan:"",
-
-items:[]
-
-};
+const DB_NAME = "genba-status-db";
 
 let db;
 
-let adding=false;
+let sites = [];
 
-let editing=null;
+let activeId = null;
 
-let draft=null;
+let editId = null;
 
-const statusText={
+let draftPhotos = [];
 
-pending:"未施工",
+let draftPosition = null;
 
-working:"施工途中",
+let adding = false;
 
-done:"施工済み"
+let moving = false;
 
-};
+let zoomValue = 100;
 
-function init(){
+let pendingDraft = null;
 
-const req=indexedDB.open("GlassManager",1);
+const statusNames = {
 
-req.onupgradeneeded=e=>{
+ pending:"未施工",
 
-e.target.result.createObjectStore("data");
+ partial:"一部施工",
 
-};
-
-req.onsuccess=e=>{
-
-db=e.target.result;
-
-const tx=db.transaction("data","readonly");
-
-const r=tx.objectStore("data").get("main");
-
-r.onsuccess=()=>{
-
-if(r.result)data=r.result;
-
-loadScreen();
+ done:"施工完了"
 
 };
 
-};
+function uid(){
 
-req.onerror=()=>{
+ return Date.now().toString(36) +
 
-alert("保存機能を利用できません。Safariの設定を確認してください。");
-
-loadScreen();
-
-};
+ Math.random().toString(36).slice(2,9);
 
 }
 
-function persist(){
+function current(){
 
-if(!db)return;
-
-const tx=db.transaction("data","readwrite");
-
-tx.objectStore("data").put(data,"main");
-
-tx.onerror=()=>alert("保存に失敗しました。容量を確認してください。");
+ return sites.find(s=>s.id===activeId);
 
 }
 
-function loadScreen(){
+function escapeHTML(value){
 
-$("project").value=data.project;
+ return String(value??"").replace(/[&<>"']/g,c=>({
 
-$("floor").value=data.floor;
+ "&":"&amp;",
 
-if(data.plan){
+ "<":"&lt;",
 
-$("plan").hidden=false;
+ ">":"&gt;",
 
-$("plan").src=data.plan;
+ '"':"&quot;",
 
-}else{
+ "'":"&#39;"
 
-$("plan").hidden=true;
-
-$("plan").removeAttribute("src");
+ }[c]));
 
 }
 
-render();
+function openDB(){
+
+ return new Promise((resolve,reject)=>{
+
+  const req=indexedDB.open(DB_NAME,1);
+
+  req.onupgradeneeded=()=>{
+
+   req.result.createObjectStore("storage");
+
+  };
+
+  req.onsuccess=()=>resolve(req.result);
+
+  req.onerror=()=>reject(req.error);
+
+ });
 
 }
 
-$("project").oninput=()=>{
+function readDB(){
 
-data.project=$("project").value;
+ return new Promise((resolve,reject)=>{
 
-persist();
+  const tx=db.transaction("storage","readonly");
 
-};
+  const req=tx.objectStore("storage").get("data");
 
-$("floor").oninput=()=>{
+  req.onsuccess=()=>resolve(req.result);
 
-data.floor=$("floor").value;
+  req.onerror=()=>reject(req.error);
 
-persist();
-
-};
-
-function readImage(file,maxSize=3000){
-
-return new Promise((resolve,reject)=>{
-
-const reader=new FileReader();
-
-reader.onload=()=>{
-
-const img=new Image();
-
-img.onload=()=>{
-
-const scale=Math.min(1,maxSize/Math.max(img.width,img.height));
-
-const canvas=document.createElement("canvas");
-
-canvas.width=Math.max(1,Math.round(img.width*scale));
-
-canvas.height=Math.max(1,Math.round(img.height*scale));
-
-const ctx=canvas.getContext("2d");
-
-ctx.fillStyle="#fff";
-
-ctx.fillRect(0,0,canvas.width,canvas.height);
-
-ctx.drawImage(img,0,0,canvas.width,canvas.height);
-
-resolve(canvas.toDataURL("image/jpeg",0.92));
-
-};
-
-img.onerror=reject;
-
-img.src=reader.result;
-
-};
-
-reader.onerror=reject;
-
-reader.readAsDataURL(file);
-
-});
+ });
 
 }
 
-$("planInput").onchange=async e=>{
+function save(){
 
-const file=e.target.files[0];
+ const data={sites,activeId};
 
-if(!file)return;
+ return new Promise((resolve,reject)=>{
 
-if(data.items.length &&
+  const tx=db.transaction("storage","readwrite");
 
-!confirm("図面を変更すると既存のマーク位置がずれる可能性があります。変更しますか？")){
+  tx.objectStore("storage").put(data,"data");
 
-e.target.value="";
+  tx.oncomplete=()=>resolve();
 
-return;
+  tx.onerror=()=>reject(tx.error);
 
-}
+  tx.onabort=()=>reject(tx.error);
 
-try{
+ }).catch(error=>{
 
-data.plan=await readImage(file,5000);
+  alert("保存できませんでした。端末の空き容量などを確認してください。");
 
-persist();
+  throw error;
 
-loadScreen();
-
-}catch{
-
-alert("図面を読み込めませんでした。");
+ });
 
 }
 
-};
+async function init(){
 
-function toggleAdd(){
+ try{
 
-if(!data.plan){
+  db=await openDB();
 
-alert("先に図面を登録してください。");
+  const data=await readDB();
 
-return;
+  if(data){
 
-}
+   sites=data.sites||[];
 
-adding=!adding;
+   activeId=data.activeId;
 
-$("addMode").textContent=adding?
+  }
 
-"登録モードを終了":
+  if(!sites.length){
 
-"＋ 図面に建具位置を登録";
+   const id=uid();
 
-$("addMode").style.background=adding?"#e89516":"#1765bc";
+   sites=[{id,name:"新規現場",drawing:null,items:[]}];
 
-$("guide").textContent=adding?
+   activeId=id;
 
-"登録したい建具の位置を図面上でタッチしてください。":
+  }
 
-"マークをタッチすると詳細を確認できます。";
+  if(!current())activeId=sites[0].id;
 
-}
+  render();
 
-$("plan").onclick=e=>{
+  await save();
 
-if(!adding)return;
+ }catch(e){
 
-const r=$("plan").getBoundingClientRect();
+  alert("保存機能を初期化できませんでした。Safariの設定を確認してください。");
 
-editing=null;
-
-draft={
-
-id:Date.now().toString()+Math.random(),
-
-x:(e.clientX-r.left)/r.width*100,
-
-y:(e.clientY-r.top)/r.height*100,
-
-mark:"",
-
-status:"pending",
-
-iw:"",ih:"",
-
-gw:"",gh:"",
-
-glass:"",
-
-thick:"",
-
-qty:1,
-
-memo:"",
-
-photos:[]
-
-};
-
-toggleAdd();
-
-openEditor();
-
-};
-
-function openItem(id){
-
-const item=data.items.find(v=>v.id===id);
-
-if(!item)return;
-
-editing=id;
-
-draft=JSON.parse(JSON.stringify(item));
-
-openEditor();
-
-}
-
-const fields=[
-
-"mark","status","iw","ih","gw","gh",
-
-"glass","thick","qty","memo"
-
-];
-
-function openEditor(){
-
-fields.forEach(key=>$(key).value=draft[key]??"");
-
-$("photoInput").value="";
-
-$("deleteBtn").style.display=editing?"":"none";
-
-$("editor").style.display="block";
-
-renderPhotos();
-
-}
-
-function closeEditor(){
-
-$("editor").style.display="none";
-
-draft=null;
-
-editing=null;
-
-}
-
-function saveItem(){
-
-if(!draft)return;
-
-fields.forEach(key=>draft[key]=$(key).value);
-
-draft.mark=draft.mark.trim();
-
-if(!draft.mark){
-
-alert("建具符号を入力してください。");
-
-return;
-
-}
-
-if(Number(draft.qty)<1){
-
-alert("枚数は1枚以上にしてください。");
-
-return;
-
-}
-
-for(const key of ["iw","ih","gw","gh","thick"]){
-
-if(draft[key]!=="" && Number(draft[key])<=0){
-
-alert("寸法・厚さは正の数を入力してください。");
-
-return;
-
-}
-
-}
-
-if(editing){
-
-const index=data.items.findIndex(v=>v.id===editing);
-
-data.items[index]=draft;
-
-}else{
-
-data.items.push(draft);
-
-}
-
-persist();
-
-closeEditor();
-
-render();
-
-}
-
-function deleteItem(){
-
-if(!confirm("この建具情報を削除しますか？"))return;
-
-data.items=data.items.filter(v=>v.id!==editing);
-
-persist();
-
-closeEditor();
-
-render();
-
-}
-
-$("photoInput").onchange=async e=>{
-
-const target=draft;
-
-if(!target)return;
-
-try{
-
-for(const file of e.target.files){
-
-const photo=await readImage(file,1600);
-
-if(draft!==target)return;
-
-target.photos.push(photo);
-
-}
-
-renderPhotos();
-
-}catch{
-
-alert("写真を読み込めませんでした。");
-
-}
-
-e.target.value="";
-
-};
-
-function renderPhotos(){
-
-$("photos").replaceChildren();
-
-if(!draft)return;
-
-draft.photos.forEach((src,i)=>{
-
-const wrap=document.createElement("div");
-
-wrap.className="photo";
-
-const img=document.createElement("img");
-
-img.src=src;
-
-img.onclick=()=>{
-
-const w=window.open();
-
-if(!w)return;
-
-const picture=w.document.createElement("img");
-
-picture.src=src;
-
-picture.style.width="100%";
-
-w.document.body.appendChild(picture);
-
-};
-
-const btn=document.createElement("button");
-
-btn.textContent="×";
-
-btn.onclick=()=>{
-
-draft.photos.splice(i,1);
-
-renderPhotos();
-
-};
-
-wrap.append(img,btn);
-
-$("photos").appendChild(wrap);
-
-});
+ }
 
 }
 
 function render(){
 
-["pending","working","done"].forEach(s=>{
+ $("siteSelect").innerHTML=sites.map(s=>
 
-$(s+"Count").textContent=
+ `<option value="${escapeHTML(s.id)}">${escapeHTML(s.name)}</option>`
 
-data.items.filter(v=>v.status===s).length;
+ ).join("");
 
-});
+ $("siteSelect").value=activeId;
 
-$("pins").replaceChildren();
+ const site=current();
 
-$("list").replaceChildren();
+ if(!site)return;
 
-const filter=$("filter").value;
+ $("pendingCount").textContent=site.items.filter(i=>i.status==="pending").length;
 
-const items=[...data.items].sort((a,b)=>
+ $("partialCount").textContent=site.items.filter(i=>i.status==="partial").length;
 
-a.mark.localeCompare(b.mark,"ja",{numeric:true})
+ $("doneCount").textContent=site.items.filter(i=>i.status==="done").length;
 
-);
+ const percent=site.items.length?
 
-items.forEach(item=>{
+ Math.round(site.items.filter(i=>i.status==="done").length/site.items.length*100):0;
 
-if(filter!=="all" && item.status!==filter)return;
+ $("progress").textContent=
 
-const pin=document.createElement("button");
+ `登録建具 ${site.items.length}件 ／ 施工完了率 ${percent}%（建具数基準）`;
 
-pin.className="pin "+item.status;
+ renderPlan();
 
-pin.style.left=item.x+"%";
-
-pin.style.top=item.y+"%";
-
-pin.textContent=item.mark;
-
-pin.onclick=()=>openItem(item.id);
-
-$("pins").appendChild(pin);
-
-const tr=document.createElement("tr");
-
-const values=[
-
-item.mark,
-
-statusText[item.status],
-
-(item.iw||"—")+" × "+(item.ih||"—"),
-
-(item.gw||"—")+" × "+(item.gh||"—"),
-
-[item.glass,item.thick?item.thick+"mm":""].filter(Boolean).join(" "),
-
-item.qty
-
-];
-
-values.forEach((value,i)=>{
-
-const td=document.createElement("td");
-
-td.textContent=value;
-
-if(i===1){
-
-td.className={
-
-pending:"red",
-
-working:"orange",
-
-done:"green"
-
-}[item.status];
+ renderList();
 
 }
 
-tr.appendChild(td);
+async function addSite(){
 
-});
+ const name=prompt("現場名を入力してください");
 
-const td=document.createElement("td");
+ if(!name||!name.trim())return;
 
-const button=document.createElement("button");
+ const id=uid();
 
-button.textContent="詳細";
+ sites.push({id,name:name.trim(),drawing:null,items:[]});
 
-button.onclick=()=>openItem(item.id);
+ activeId=id;
 
-td.appendChild(button);
+ cancelAdd();
 
-tr.appendChild(td);
+ resetZoom();
 
-$("list").appendChild(tr);
+ render();
 
-});
-
-}
-
-function exportData(){
-
-const blob=new Blob(
-
-[JSON.stringify(data)],
-
-{type:"application/json"}
-
-);
-
-const url=URL.createObjectURL(blob);
-
-const a=document.createElement("a");
-
-a.href=url;
-
-a.download=(data.project||"glass-manager")+".json";
-
-a.click();
-
-setTimeout(()=>URL.revokeObjectURL(url),1000);
+ await save();
 
 }
 
-$("restore").onchange=async e=>{
+async function renameSite(){
 
-const file=e.target.files[0];
+ const site=current();
 
-if(!file)return;
+ const name=prompt("現場名",site.name);
 
-try{
+ if(!name||!name.trim())return;
 
-const restored=JSON.parse(await file.text());
+ site.name=name.trim();
 
-if(!Array.isArray(restored.items) ||
+ render();
 
-typeof restored.plan!=="string" ||
-
-!restored.items.every(v=>
-
-typeof v.mark==="string" &&
-
-Array.isArray(v.photos) &&
-
-["pending","working","done"].includes(v.status)
-
-)){
-
-throw new Error();
+ await save();
 
 }
 
-if(!confirm("現在のデータをバックアップ内容で上書きしますか？"))return;
+async function deleteSite(){
 
-data=restored;
+ const site=current();
 
-persist();
+ if(!confirm(site.name+" を削除しますか？\n図面・写真・寸法も削除されます。"))return;
 
-loadScreen();
+ sites=sites.filter(s=>s.id!==activeId);
 
-}catch{
+ if(!sites.length){
 
-alert("バックアップファイルを読み込めませんでした。");
+  sites.push({id:uid(),name:"新規現場",drawing:null,items:[]});
+
+ }
+
+ activeId=sites[0].id;
+
+ cancelAdd();
+
+ render();
+
+ await save();
 
 }
 
-e.target.value="";
+async function changeSite(){
 
-};
+ activeId=$("siteSelect").value;
+
+ cancelAdd();
+
+ resetZoom();
+
+ render();
+
+ await save();
+
+}
+
+function showTab(tab){
+
+ $("planSection").classList.toggle("hidden",tab!=="plan");
+
+ $("listSection").classList.toggle("hidden",tab!=="list");
+
+ $("planTab").classList.toggle("light",tab!=="plan");
+
+ $("listTab").classList.toggle("light",tab!=="list");
+
+}
+
+function resizeImage(file,maxSize,quality){
+
+ return new Promise((resolve,reject)=>{
+
+  const reader=new FileReader();
+
+  reader.onerror=reject;
+
+  reader.onload=()=>{
+
+   const img=new Image();
+
+   img.onerror=reject;
+
+   img.onload=()=>{
+
+    const scale=Math.min(1,maxSize/Math.max(img.width,img.height));
+
+    const canvas=document.createElement("canvas");
+
+    canvas.width=Math.max(1,Math.round(img.width*scale));
+
+    canvas.height=Math.max(1,Math.round(img.height*scale));
+
+    const ctx=canvas.getContext("2d");
+
+    ctx.fillStyle="#fff";
+
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    ctx.drawImage(img,0,0,canvas.width,canvas.height);
+
+    resolve(canvas.toDataURL("image/jpeg",quality));
+
+   };
+
+   img.src=reader.result;
+
+  };
+
+  reader.readAsDataURL(file);
+
+ });
+
+}
+
+async function uploadDrawing(event){
+
+ const file=event.target.files[0];
+
+ event.target.value="";
+
+ if(!file)return;
+
+ const site=current();
+
+ if(site.drawing&&site.items.some(i=>i.x!==null)){
+
+  if(!confirm("図面を変更しますか？\n既存のマーク位置は解除されます。寸法と写真は残ります。"))return;
+
+ }
+
+ try{
+
+  const data=await resizeImage(file,4500,.95);
+
+  site.drawing=data;
+
+  site.items.forEach(i=>{i.x=null;i.y=null});
+
+  cancelAdd();
+
+  resetZoom();
+
+  render();
+
+  await save();
+
+ }catch(e){
+
+  alert("画像の登録に失敗しました。");
+
+ }
+
+}
+
+function renderPlan(){
+
+ const site=current();
+
+ if(!site)return;
+
+ $("plan").classList.toggle("hidden",!site.drawing);
+
+ $("emptyDrawing").classList.toggle("hidden",!!site.drawing);
+
+ if(site.drawing){
+
+  if($("drawing").getAttribute("src")!==site.drawing){
+
+   $("drawing").src=site.drawing;
+
+  }
+
+ }else{
+
+  $("drawing").removeAttribute("src");
+
+ }
+
+ $("markers").innerHTML="";
+
+ site.items.forEach(item=>{
+
+  if(item.x===null||item.y===null)return;
+
+  if(!Number.isFinite(item.x)||!Number.isFinite(item.y))return;
+
+  const button=document.createElement("button");
+
+  button.className="marker "+item.status;
+
+  button.style.left=item.x+"%";
+
+  button.style.top=item.y+"%";
+
+  button.textContent=item.number;
+
+  button.onclick=e=>{
+
+   if(adding)return;
+
+   e.stopPropagation();
+
+   openEditor(item.id);
+
+  };
+
+  $("markers").appendChild(button);
+
+ });
+
+}
+
+function zoom(amount){
+
+ zoomValue=Math.max(100,Math.min(400,zoomValue+amount));
+
+ $("plan").style.width=zoomValue+"%";
+
+}
+
+function resetZoom(){
+
+ zoomValue=100;
+
+ $("plan").style.width="100%";
+
+}
+
+function startAdd(){
+
+ if(!current().drawing){
+
+  alert("先に図面を登録してください。");
+
+  return;
+
+ }
+
+ moving=false;
+
+ pendingDraft=null;
+
+ adding=true;
+
+ showTab("plan");
+
+ $("addMode").classList.remove("hidden");
+
+}
+
+function cancelAdd(){
+
+ const previous=moving?pendingDraft:null;
+
+ adding=false;
+
+ moving=false;
+
+ pendingDraft=null;
+
+ $("addMode").classList.add("hidden");
+
+ if(previous){
+
+  restoreDraft(previous);
+
+  $("modal").classList.remove("hidden");
+
+ }
+
+}
+
+function planClick(event){
+
+ if(!adding)return;
+
+ const rect=$("drawing").getBoundingClientRect();
+
+ if(!rect.width||!rect.height)return;
+
+ const x=Math.max(0,Math.min(100,(event.clientX-rect.left)/rect.width*100));
+
+ const y=Math.max(0,Math.min(100,(event.clientY-rect.top)/rect.height*100));
+
+ if(moving&&pendingDraft){
+
+  const draft=pendingDraft;
+
+  adding=false;
+
+  moving=false;
+
+  pendingDraft=null;
+
+  $("addMode").classList.add("hidden");
+
+  restoreDraft(draft);
+
+  draftPosition={x,y};
+
+  $("modal").classList.remove("hidden");
+
+ }else{
+
+  adding=false;
+
+  $("addMode").classList.add("hidden");
+
+  openEditor(null,{x,y});
+
+ }
+
+}
+
+function openEditor(id=null,position=null){
+
+ const item=current().items.find(i=>i.id===id);
+
+ editId=item?item.id:null;
+
+ draftPhotos=item?[...(item.photos||[])]:[];
+
+ draftPosition=position||(item&&item.x!==null?
+
+ {x:item.x,y:item.y}:null);
+
+ $("editorTitle").textContent=item?"建具詳細・編集":"建具登録";
+
+ $("number").value=item?.number||"";
+
+ $("place").value=item?.place||"";
+
+ $("status").value=item?.status||"pending";
+
+ $("innerW").value=item?.innerW||"";
+
+ $("innerH").value=item?.innerH||"";
+
+ $("glassW").value=item?.glassW||"";
+
+ $("glassH").value=item?.glassH||"";
+
+ $("glassType").value=item?.glassType||"";
+
+ $("quantity").value=item?.quantity||1;
+
+ $("memo").value=item?.memo||"";
+
+ $("photoInput").value="";
+
+ $("deleteButton").classList.toggle("hidden",!item);
+
+ renderPhotos();
+
+ $("modal").classList.remove("hidden");
+
+}
+
+function closeEditor(){
+
+ $("modal").classList.add("hidden");
+
+}
+
+function collectDraft(){
+
+ return {
+
+ id:editId||uid(),
+
+ number:$("number").value.trim(),
+
+ place:$("place").value.trim(),
+
+ status:$("status").value,
+
+ innerW:$("innerW").value,
+
+ innerH:$("innerH").value,
+
+ glassW:$("glassW").value,
+
+ glassH:$("glassH").value,
+
+ glassType:$("glassType").value.trim(),
+
+ quantity:Number($("quantity").value),
+
+ memo:$("memo").value,
+
+ photos:[...draftPhotos],
+
+ x:draftPosition?.x??null,
+
+ y:draftPosition?.y??null
+
+ };
+
+}
+
+function restoreDraft(draft){
+
+ const fields=[
+
+ "number","place","status","innerW","innerH",
+
+ "glassW","glassH","glassType","quantity","memo"
+
+ ];
+
+ fields.forEach(k=>$(k).value=draft[k]??"");
+
+ draftPhotos=[...draft.photos];
+
+ draftPosition=draft.x!==null?{x:draft.x,y:draft.y}:null;
+
+ renderPhotos();
+
+}
+
+function moveMarker(){
+
+ if(!current().drawing){
+
+  alert("先に図面を登録してください。");
+
+  return;
+
+ }
+
+ pendingDraft=collectDraft();
+
+ moving=true;
+
+ adding=true;
+
+ closeEditor();
+
+ showTab("plan");
+
+ $("addMode").classList.remove("hidden");
+
+}
+
+async function saveEditor(){
+
+ const item=collectDraft();
+
+ if(!item.number){
+
+  alert("建具番号を入力してください。");
+
+  return;
+
+ }
+
+ if(!Number.isInteger(item.quantity)||item.quantity<1){
+
+  alert("枚数は1以上の整数で入力してください。");
+
+  return;
+
+ }
+
+ for(const key of ["innerW","innerH","glassW","glassH"]){
+
+  if(item[key]!==""&&
+
+   (!Number.isFinite(Number(item[key]))||Number(item[key])<=0)){
+
+   alert("寸法は正の数で入力してください。");
+
+   return;
+
+  }
+
+ }
+
+ const site=current();
+
+ const previous=[...site.items];
+
+ const index=site.items.findIndex(i=>i.id===editId);
+
+ if(index>=0){
+
+  site.items[index]=item;
+
+ }else{
+
+  site.items.push(item);
+
+ }
+
+ try{
+
+  await save();
+
+  closeEditor();
+
+  render();
+
+ }catch(e){
+
+  site.items=previous;
+
+ }
+
+}
+
+async function deleteItem(){
+
+ if(!editId)return;
+
+ if(!confirm("この建具を削除しますか？"))return;
+
+ const site=current();
+
+ const previous=site.items;
+
+ site.items=site.items.filter(i=>i.id!==editId);
+
+ try{
+
+  await save();
+
+  closeEditor();
+
+  render();
+
+ }catch(e){
+
+  site.items=previous;
+
+ }
+
+}
+
+async function addPhotos(event){
+
+ const files=Array.from(event.target.files);
+
+ event.target.value="";
+
+ const photos=draftPhotos;
+
+ for(const file of files){
+
+  try{
+
+   photos.push(await resizeImage(file,1800,.85));
+
+  }catch(e){
+
+   alert("読み込めない写真がありました。");
+
+  }
+
+ }
+
+ if(photos===draftPhotos)renderPhotos();
+
+}
+
+function renderPhotos(){
+
+ $("photoList").innerHTML="";
+
+ draftPhotos.forEach((src,index)=>{
+
+  const box=document.createElement("div");
+
+  box.className="photoBox";
+
+  const img=document.createElement("img");
+
+  img.src=src;
+
+  img.className="photo";
+
+  img.alt="現場写真 "+(index+1);
+
+  const button=document.createElement("button");
+
+  button.className="red";
+
+  button.textContent="写真を削除";
+
+  button.onclick=()=>{
+
+   if(!confirm("この写真を削除しますか？"))return;
+
+   draftPhotos.splice(index,1);
+
+   renderPhotos();
+
+  };
+
+  box.appendChild(img);
+
+  box.appendChild(button);
+
+  $("photoList").appendChild(box);
+
+ });
+
+}
+
+function dimension(w,h){
+
+ return (w||"－")+" × "+(h||"－");
+
+}
+
+function renderList(){
+
+ const site=current();
+
+ if(!site)return;
+
+ const search=$("search").value.toLowerCase();
+
+ const filter=$("filter").value;
+
+ const items=site.items.filter(i=>{
+
+  const text=(i.number+" "+i.place).toLowerCase();
+
+  return text.includes(search)&&(filter==="all"||i.status===filter);
+
+ });
+
+ $("listBody").innerHTML="";
+
+ items.forEach(i=>{
+
+  const tr=document.createElement("tr");
+
+  const values=[
+
+   i.number,
+
+   i.place||"－",
+
+   dimension(i.innerW,i.innerH),
+
+   dimension(i.glassW,i.glassH),
+
+   i.glassType||"－",
+
+   i.quantity
+
+  ];
+
+  values.forEach(value=>{
+
+   const td=document.createElement("td");
+
+   td.textContent=value;
+
+   tr.appendChild(td);
+
+  });
+
+  const td=document.createElement("td");
+
+  const span=document.createElement("span");
+
+  span.className="status "+i.status;
+
+  span.textContent=statusNames[i.status];
+
+  td.appendChild(span);
+
+  tr.appendChild(td);
+
+  const edit=document.createElement("td");
+
+  const button=document.createElement("button");
+
+  button.textContent="詳細";
+
+  button.className="light";
+
+  button.onclick=()=>openEditor(i.id);
+
+  edit.appendChild(button);
+
+  tr.appendChild(edit);
+
+  $("listBody").appendChild(tr);
+
+ });
+
+ if(!items.length){
+
+  $("listBody").innerHTML=
+
+  '<tr><td colspan="8">登録データがありません</td></tr>';
+
+ }
+
+ $("total").textContent=
+
+ `表示 ${items.length}件 ／ ガラス合計 ${items.reduce((sum,i)=>sum+Number(i.quantity||0),0)}枚`;
+
+}
+
+function downloadFile(content,name,type){
+
+ const blob=new Blob([content],{type});
+
+ const url=URL.createObjectURL(blob);
+
+ const a=document.createElement("a");
+
+ a.href=url;
+
+ a.download=name;
+
+ document.body.appendChild(a);
+
+ a.click();
+
+ a.remove();
+
+ setTimeout(()=>URL.revokeObjectURL(url),60000);
+
+}
+
+function exportCSV(){
+
+ const rows=[
+
+ ["建具番号","場所","内寸W","内寸H","原寸W","原寸H","ガラス種類","枚数","施工状況","備考"]
+
+ ];
+
+ current().items.forEach(i=>{
+
+  rows.push([
+
+   i.number,i.place,i.innerW,i.innerH,
+
+   i.glassW,i.glassH,i.glassType,
+
+   i.quantity,statusNames[i.status],i.memo
+
+  ]);
+
+ });
+
+ const csv=rows.map(row=>row.map(v=>{
+
+  let value=String(v??"");
+
+  if(/^[=+\-@\t\r]/.test(value))value="'"+value;
+
+  return '"'+value.replace(/"/g,'""')+'"';
+
+ }).join(",")).join("\r\n");
+
+ downloadFile("\uFEFF"+csv,current().name+"_ガラス寸法.csv",
+
+ "text/csv;charset=utf-8");
+
+}
+
+function backup(){
+
+ const content=JSON.stringify({
+
+ version:1,sites,activeId
+
+ });
+
+ downloadFile(content,"現場状況バックアップ.json","application/json");
+
+}
+
+async function restore(event){
+
+ const file=event.target.files[0];
+
+ event.target.value="";
+
+ if(!file)return;
+
+ try{
+
+  const data=JSON.parse(await file.text());
+
+  if(!Array.isArray(data.sites)||!data.sites.length){
+
+   throw new Error("invalid");
+
+  }
+
+  const valid=data.sites.every(s=>
+
+   typeof s.id==="string"&&
+
+   typeof s.name==="string"&&
+
+   Array.isArray(s.items)&&
+
+   s.items.every(i=>
+
+    typeof i.id==="string"&&
+
+    typeof i.number==="string"&&
+
+    Object.hasOwn(statusNames,i.status)&&
+
+    Number.isInteger(Number(i.quantity))&&
+
+    Number(i.quantity)>0&&
+
+    Array.isArray(i.photos)
+
+   )
+
+  );
+
+  if(!valid)throw new Error("invalid");
+
+  if(!confirm("現在のデータをバックアップの内容に置き換えますか？"))return;
+
+  const previousSites=sites;
+
+  const previousId=activeId;
+
+  sites=data.sites;
+
+  activeId=data.activeId;
+
+  if(!current())activeId=sites[0].id;
+
+  try{
+
+   await save();
+
+   cancelAdd();
+
+   render();
+
+   alert("データを復元しました。");
+
+  }catch(e){
+
+   sites=previousSites;
+
+   activeId=previousId;
+
+   render();
+
+  }
+
+ }catch(e){
+
+  alert("バックアップファイルを読み込めませんでした。");
+
+ }
+
+}
 
 init();
 
