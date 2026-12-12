@@ -1,1927 +1,858 @@
 
-
 <!DOCTYPE html>
-
 <html lang="ja">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <meta name="apple-mobile-web-app-capable" content="yes">
-
-<meta name="apple-mobile-web-app-title" content="現場状況">
-
-<meta name="theme-color" content="#172638">
-
-<title>現場状況</title>
+<meta name="apple-mobile-web-app-title" content="材料在庫">
+<meta name="theme-color" content="#172b40">
+<title>材料在庫管理</title>
 
 <style>
-
-*{box-sizing:border-box}
-
-body{
-
- margin:0;
-
- background:#edf1f5;
-
- color:#172638;
-
- font-family:-apple-system,BlinkMacSystemFont,sans-serif;
-
- padding-bottom:40px;
-
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
 }
-
-header{
-
- background:#172638;
-
- color:white;
-
- padding:24px 16px;
-
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #eef2f6;
+  color: #172b40;
+  padding-bottom: 40px;
 }
-
-header h1{
-
- margin:0;
-
- font-size:25px;
-
- letter-spacing:3px;
-
+header {
+  background: #172b40;
+  color: white;
+  padding: 24px 16px;
 }
-
-header small{color:#b7c8da}
-
-main{
-
- max-width:900px;
-
- margin:auto;
-
- padding:12px;
-
+header h1 {
+  margin: 0;
+  font-size: 24px;
 }
-
-.card{
-
- background:white;
-
- border-radius:12px;
-
- padding:14px;
-
- margin-bottom:12px;
-
- box-shadow:0 2px 7px #0000000c;
-
+header small {
+  color: #bac9d8;
 }
-
-h2{
-
- font-size:17px;
-
- margin:0 0 12px;
-
+main {
+  max-width: 700px;
+  margin: auto;
+  padding: 14px;
 }
-
-input,select,textarea,button{
-
- font:inherit;
-
- border-radius:8px;
-
+button, input, select {
+  font: inherit;
 }
-
-input,select,textarea{
-
- width:100%;
-
- border:1px solid #cbd5e1;
-
- padding:11px;
-
- background:white;
-
- color:#172638;
-
- margin-bottom:10px;
-
- font-size:16px;
-
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+  border: none;
+  border-radius: 10px;
+  padding: 12px;
 }
-
-button{
-
- border:0;
-
- padding:12px;
-
- font-weight:bold;
-
- background:#245e9b;
-
- color:white;
-
- cursor:pointer;
-
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
 }
-
-button.gray{background:#64748b}
-
-button.red{background:#c43b3b}
-
-button.green{background:#16834a}
-
-button.light{
-
- background:#e5edf5;
-
- color:#23415f;
-
+.tab {
+  background: white;
+  color: #172b40;
+  border: 1px solid #dce3eb;
+  font-weight: bold;
+  padding: 17px 5px;
 }
-
-.row{
-
- display:flex;
-
- gap:8px;
-
- align-items:center;
-
+.tab.active {
+  background: #172b40;
+  color: white;
 }
-
-.row>*{flex:1;min-width:0}
-
-.row select{margin:0}
-
-.full{width:100%}
-
-label{
-
- display:block;
-
- font-size:13px;
-
- font-weight:bold;
-
- margin-bottom:5px;
-
+.summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
 }
-
-.stats{
-
- display:grid;
-
- grid-template-columns:repeat(3,1fr);
-
- gap:8px;
-
+.stat {
+  background: white;
+  padding: 15px;
+  border-radius: 12px;
+  font-size: 13px;
 }
-
-.stat{
-
- text-align:center;
-
- border-radius:9px;
-
- padding:12px 4px;
-
+.stat strong {
+  display: block;
+  font-size: 28px;
+  margin-top: 5px;
 }
-
-.stat b{
-
- display:block;
-
- font-size:26px;
-
+.red {
+  color: #dc2626 !important;
 }
-
-.pending{background:#fee2e2;color:#b91c1c}
-
-.partial{background:#fef3c7;color:#92600b}
-
-.done{background:#dcfce7;color:#15803d}
-
-.tabs{
-
- display:flex;
-
- gap:8px;
-
- margin-bottom:12px;
-
+input, select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ccd5df;
+  border-radius: 9px;
+  font-size: 16px;
+  background: white;
+  color: #172b40;
 }
-
-.tabs button{flex:1}
-
-.hidden{display:none!important}
-
-.note{
-
- font-size:12px;
-
- color:#64748b;
-
- line-height:1.6;
-
+.search {
+  margin-bottom: 12px;
 }
-
-.planScroll{
-
- overflow:auto;
-
- background:#e3e7eb;
-
- border-radius:8px;
-
- max-height:75vh;
-
+.item {
+  background: white;
+  border-radius: 12px;
+  padding: 15px;
+  margin-bottom: 10px;
+  border-left: 4px solid #7993ae;
 }
-
-#plan{
-
- position:relative;
-
- width:100%;
-
- line-height:0;
-
+.item.low {
+  border-left-color: #dc2626;
 }
-
-#drawing{
-
- width:100%;
-
- display:block;
-
+.item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
 }
-
-.marker{
-
- position:absolute;
-
- transform:translate(-50%,-50%);
-
- border:2px solid white;
-
- border-radius:6px;
-
- padding:5px 8px;
-
- font-size:12px;
-
- line-height:1.2;
-
- box-shadow:0 2px 6px #0006;
-
- white-space:nowrap;
-
- z-index:2;
-
+.item-name {
+  font-size: 18px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
 }
-
-.marker.pending{background:#dc2626;color:white}
-
-.marker.partial{background:#eab308;color:#171717}
-
-.marker.done{background:#16a34a;color:white}
-
-.legend{
-
- display:flex;
-
- flex-wrap:wrap;
-
- gap:12px;
-
- font-size:12px;
-
- margin:10px 0;
-
+.spec {
+  color: #64748b;
+  margin-top: 5px;
+  font-size: 14px;
 }
-
-.photo{
-
- width:100%;
-
- max-height:350px;
-
- object-fit:contain;
-
- background:#f1f5f9;
-
- border-radius:8px;
-
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 15px;
 }
-
-.photoBox{
-
- margin:10px 0;
-
+.minus, .plus {
+  width: 54px;
+  height: 48px;
+  font-size: 26px;
+  font-weight: bold;
 }
-
-.photoBox button{
-
- font-size:12px;
-
- padding:7px;
-
- margin-top:4px;
-
+.minus {
+  background: #e6ebf1;
+  color: #172b40;
 }
-
-table{
-
- width:100%;
-
- border-collapse:collapse;
-
- font-size:13px;
-
- white-space:nowrap;
-
+.plus {
+  background: #172b40;
+  color: white;
 }
-
-th,td{
-
- padding:12px 8px;
-
- border-bottom:1px solid #dde3ea;
-
- text-align:center;
-
+.qty {
+  min-width: 85px;
+  background: transparent;
+  padding: 2px;
+  text-align: center;
+  color: #172b40;
 }
-
-th{
-
- background:#172638;
-
- color:white;
-
+.qty strong {
+  font-size: 30px;
 }
-
-td:first-child{
-
- font-weight:bold;
-
+.qty small {
+  font-size: 14px;
 }
-
-.tableScroll{overflow-x:auto}
-
-.status{
-
- border-radius:5px;
-
- padding:5px 7px;
-
- font-size:11px;
-
- font-weight:bold;
-
+.edit {
+  background: #edf1f5;
+  color: #475569;
+  font-size: 12px;
+  padding: 9px;
 }
-
-#modal{
-
- position:fixed;
-
- inset:0;
-
- background:#0009;
-
- z-index:100;
-
- overflow-y:auto;
-
- padding:20px 10px;
-
+.warning {
+  color: #dc2626;
+  font-weight: bold;
+  font-size: 12px;
+  margin-top: 6px;
 }
-
-.dialog{
-
- background:white;
-
- border-radius:14px;
-
- max-width:600px;
-
- padding:18px;
-
- margin:auto;
-
+.primary {
+  background: #172b40;
+  color: white;
+  width: 100%;
+  font-weight: bold;
+  padding: 16px;
+  margin-top: 6px;
 }
-
-.dialog h2{font-size:20px}
-
-textarea{min-height:75px}
-
-#addMode{
-
- background:#fff3cd;
-
- color:#785700;
-
- padding:10px;
-
- border-radius:8px;
-
- margin-bottom:10px;
-
- font-size:13px;
-
+.secondary {
+  background: white;
+  color: #172b40;
+  border: 1px solid #ccd5df;
 }
-
-.empty{
-
- padding:35px 10px;
-
- text-align:center;
-
- color:#64748b;
-
- background:#f3f5f7;
-
- border-radius:8px;
-
+.tools {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 15px;
 }
-
+.empty {
+  text-align: center;
+  padding: 35px 10px;
+  color: #64748b;
+  background: white;
+  border-radius: 12px;
+}
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #0008;
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+}
+.modal {
+  width: 100%;
+  max-width: 500px;
+  max-height: 90vh;
+  max-height: 90dvh;
+  overflow-y: auto;
+  background: white;
+  padding: 20px;
+  border-radius: 16px;
+}
+.modal h2 {
+  margin-top: 0;
+}
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  margin: 13px 0 6px;
+}
+.cancel {
+  background: #edf1f5;
+  color: #172b40;
+  width: 100%;
+  margin-top: 8px;
+}
+.delete {
+  background: #fee2e2;
+  color: #b91c1c;
+  width: 100%;
+  margin-top: 12px;
+}
+.history-row {
+  padding: 12px 0;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.history-row small {
+  color: #64748b;
+}
+footer {
+  text-align: center;
+  color: #94a3b8;
+  font-size: 12px;
+  margin-top: 25px;
+}
 </style>
-
 </head>
 
 <body>
 
 <header>
-
-<h1>現場状況</h1>
-
-<small>FIELD MANAGEMENT</small>
-
+  <small>GLASS MATERIAL STOCK</small>
+  <h1>材料在庫管理</h1>
 </header>
 
 <main>
 
-<div class="card">
-
-<label>現場名</label>
-
-<div class="row">
-
-<select id="siteSelect" onchange="changeSite()"></select>
-
-<button onclick="addSite()">＋ 新規現場</button>
-
-</div>
-
-<div class="row" style="margin-top:8px">
-
-<button class="light" onclick="renameSite()">現場名変更</button>
-
-<button class="light" onclick="deleteSite()">現場削除</button>
-
-</div>
-
-</div>
-
-<div class="card">
-
-<h2>施工進捗</h2>
-
-<div class="stats">
-
-<div class="stat pending">
-
-<b id="pendingCount">0</b>
-
-未施工
-
-</div>
-
-<div class="stat partial">
-
-<b id="partialCount">0</b>
-
-一部施工
-
-</div>
-
-<div class="stat done">
-
-<b id="doneCount">0</b>
-
-施工完了
-
-</div>
-
-</div>
-
-<p id="progress" class="note"></p>
-
-</div>
-
 <div class="tabs">
-
-<button id="planTab" onclick="showTab('plan')">図面・施工状況</button>
-
-<button id="listTab" class="light" onclick="showTab('list')">ガラス寸法一覧</button>
-
+  <button class="tab active"
+    onclick="changeTab('glass')">ガラス</button>
+  <button class="tab"
+    onclick="changeTab('silicone')">シリコン</button>
+  <button class="tab"
+    onclick="changeTab('square')">角バッカー</button>
+  <button class="tab"
+    onclick="changeTab('round')">丸バッカー</button>
 </div>
 
-<section id="planSection">
+<div class="summary">
+  <div class="stat">
+    登録材料
+    <strong id="total">0</strong>
+  </div>
+  <div class="stat">
+    発注が必要
+    <strong class="red" id="lowCount">0</strong>
+  </div>
+</div>
 
-<div class="card">
+<input class="search" id="search"
+  placeholder="品名・寸法・色で検索"
+  oninput="render()">
 
-<h2>現場図面</h2>
+<div id="list"></div>
 
-<div class="row">
-
-<button onclick="document.getElementById('drawingInput').click()">
-
-図面登録・変更
-
+<button class="primary" onclick="openEditor()">
+  ＋ 新規材料登録
 </button>
 
-<button class="green" onclick="startAdd()">
-
-＋ 建具追加
-
-</button>
-
+<div class="tools">
+  <button class="secondary"
+    onclick="showOrders()">発注リスト</button>
+  <button class="secondary"
+    onclick="showHistory()">入出庫履歴</button>
+  <button class="secondary"
+    onclick="backup()">バックアップ</button>
+  <button class="secondary"
+    onclick="document.getElementById('restoreFile').click()">
+    データ復元
+  </button>
 </div>
 
-<input type="file" id="drawingInput"
-
- accept="image/*" class="hidden"
-
- onchange="uploadDrawing(event)">
-
-<div class="legend">
-
-<span>🔴 未施工</span>
-
-<span>🟡 一部施工</span>
-
-<span>🟢 完了</span>
-
-</div>
-
-<div id="addMode" class="hidden">
-
-図面上の建具位置をタップしてください。
-
-<button class="gray" onclick="cancelAdd()">取消</button>
-
-</div>
-
-<div id="emptyDrawing" class="empty">
-
-図面が登録されていません
-
-</div>
-
-<div class="planScroll">
-
-<div id="plan" class="hidden" onclick="planClick(event)">
-
-<img id="drawing" alt="現場図面">
-
-<div id="markers"></div>
-
-</div>
-
-</div>
-
-<div class="row" style="margin-top:10px">
-
-<button class="light" onclick="zoom(-25)">－ 縮小</button>
-
-<button class="light" onclick="zoom(25)">＋ 拡大</button>
-
-<button class="light" onclick="resetZoom()">等倍</button>
-
-</div>
-
-<p class="note">
-
-図面上の建具番号をタップすると、寸法・施工状況・現場写真を確認できます。
-
-</p>
-
-</div>
-
-</section>
-
-<section id="listSection" class="hidden">
-
-<div class="card">
-
-<h2>ガラス寸法一覧</h2>
-
-<div class="row">
-
-<button class="green" onclick="openEditor()">＋ ガラス登録</button>
-
-<button class="gray" onclick="exportCSV()">CSV出力</button>
-
-</div>
-
-<div style="margin:12px 0">
-
-<input id="search" placeholder="建具番号・場所で検索"
-
- oninput="renderList()">
-
-<select id="filter" onchange="renderList()">
-
-<option value="all">すべての施工状況</option>
-
-<option value="pending">未施工</option>
-
-<option value="partial">一部施工</option>
-
-<option value="done">施工完了</option>
-
-</select>
-
-</div>
-
-<div class="tableScroll">
-
-<table>
-
-<thead>
-
-<tr>
-
-<th>建具番号</th>
-
-<th>場所</th>
-
-<th>内寸 W×H</th>
-
-<th>原寸 W×H</th>
-
-<th>ガラス種類</th>
-
-<th>枚数</th>
-
-<th>施工状況</th>
-
-<th>編集</th>
-
-</tr>
-
-</thead>
-
-<tbody id="listBody"></tbody>
-
-</table>
-
-</div>
-
-<p class="note" id="total"></p>
-
-<p class="note">寸法単位：mm</p>
-
-</div>
-
-</section>
-
-<div class="card">
-
-<h2>データ管理</h2>
-
-<div class="row">
-
-<button class="light" onclick="backup()">バックアップ</button>
-
-<button class="light" onclick="document.getElementById('restoreInput').click()">
-
-データ復元
-
-</button>
-
-</div>
-
-<input type="file" id="restoreInput"
-
- accept=".json" class="hidden"
-
- onchange="restore(event)">
-
-<p class="note">
-
-データは使用中の端末に保存されます。
-
-機種変更やブラウザデータ削除に備えて、バックアップしてください。
-
-</p>
-
-</div>
+<input type="file" id="restoreFile"
+  accept=".json,application/json"
+  style="display:none"
+  onchange="restore(event)">
+
+<footer>材料在庫管理 Ver.1.0</footer>
 
 </main>
 
-<div id="modal" class="hidden">
+<div class="overlay" id="editor">
+  <div class="modal">
+    <h2 id="editorTitle">材料登録</h2>
+    <div id="fields"></div>
 
-<div class="dialog">
+    <label>現在の在庫数量</label>
+    <input id="quantity" type="number"
+      min="0" step="1" inputmode="numeric">
 
-<h2 id="editorTitle">建具登録</h2>
+    <label>発注基準数（この数量以下で警告）</label>
+    <input id="minimum" type="number"
+      min="0" step="1" inputmode="numeric">
 
-<label>建具番号</label>
+    <label>保管場所（任意）</label>
+    <input id="location" placeholder="棚番号など">
 
-<input id="number" placeholder="例：AD1、AW2">
+    <button class="primary"
+      onclick="saveItem()">保存する</button>
 
-<label>階数・施工場所</label>
+    <button class="cancel"
+      onclick="closeModal('editor')">キャンセル</button>
 
-<input id="place" placeholder="例：1F 正面入口">
-
-<label>施工状況</label>
-
-<select id="status">
-
-<option value="pending">🔴 未施工</option>
-
-<option value="partial">🟡 一部施工</option>
-
-<option value="done">🟢 施工完了</option>
-
-</select>
-
-<label>ガラス内寸（mm）</label>
-
-<div class="row">
-
-<input id="innerW" type="number" min="1"
-
- inputmode="numeric" placeholder="W">
-
-<input id="innerH" type="number" min="1"
-
- inputmode="numeric" placeholder="H">
-
+    <button class="delete" id="deleteButton"
+      onclick="deleteItem()">この材料を削除</button>
+  </div>
 </div>
 
-<label>ガラス原寸（mm）</label>
-
-<div class="row">
-
-<input id="glassW" type="number" min="1"
-
- inputmode="numeric" placeholder="W">
-
-<input id="glassH" type="number" min="1"
-
- inputmode="numeric" placeholder="H">
-
-</div>
-
-<label>ガラス種類・厚さ</label>
-
-<input id="glassType" placeholder="例：FL5、網入6.8、複層">
-
-<label>枚数</label>
-
-<input id="quantity" type="number" min="1" value="1">
-
-<label>備考</label>
-
-<textarea id="memo" placeholder="未施工理由・手配状況・注意事項など"></textarea>
-
-<label>現場写真</label>
-
-<input type="file" id="photoInput"
-
- accept="image/*" multiple
-
- onchange="addPhotos(event)">
-
-<div id="photoList"></div>
-
-<button id="moveButton" class="light full"
-
- onclick="moveMarker()" style="margin:10px 0">
-
-図面上の位置を設定・変更
-
-</button>
-
-<div class="row">
-
-<button class="gray" onclick="closeEditor()">閉じる</button>
-
-<button class="green" onclick="saveEditor()">保存</button>
-
-</div>
-
-<button id="deleteButton" class="red full"
-
- style="margin-top:10px"
-
- onclick="deleteItem()">この建具を削除</button>
-
-</div>
-
+<div class="overlay" id="viewer">
+  <div class="modal">
+    <h2 id="viewerTitle"></h2>
+    <div id="viewerContent"></div>
+    <button class="cancel"
+      onclick="closeModal('viewer')">閉じる</button>
+  </div>
 </div>
 
 <script>
+const STORAGE_KEY = "glass_material_stock_v1";
+const HISTORY_KEY = "glass_material_history_v1";
 
-const $ = id => document.getElementById(id);
-
-const DB_NAME = "genba-status-db";
-
-let db;
-
-let sites = [];
-
-let activeId = null;
-
-let editId = null;
-
-let draftPhotos = [];
-
-let draftPosition = null;
-
-let adding = false;
-
-let moving = false;
-
-let zoomValue = 100;
-
-let pendingDraft = null;
-
-const statusNames = {
-
- pending:"未施工",
-
- partial:"一部施工",
-
- done:"施工完了"
-
+const categories = {
+  glass: {name:"ガラス", unit:"枚"},
+  silicone: {name:"シリコン", unit:"本"},
+  square: {name:"角バッカー", unit:"箱"},
+  round: {name:"丸バッカー", unit:"箱"}
 };
 
-function uid(){
-
- return Date.now().toString(36) +
-
- Math.random().toString(36).slice(2,9);
-
-}
-
-function current(){
-
- return sites.find(s=>s.id===activeId);
-
-}
-
-function escapeHTML(value){
-
- return String(value??"").replace(/[&<>"']/g,c=>({
-
- "&":"&amp;",
-
- "<":"&lt;",
-
- ">":"&gt;",
-
- '"':"&quot;",
-
- "'":"&#39;"
-
- }[c]));
-
-}
-
-function openDB(){
-
- return new Promise((resolve,reject)=>{
-
-  const req=indexedDB.open(DB_NAME,1);
-
-  req.onupgradeneeded=()=>{
-
-   req.result.createObjectStore("storage");
-
-  };
-
-  req.onsuccess=()=>resolve(req.result);
-
-  req.onerror=()=>reject(req.error);
-
- });
-
-}
-
-function readDB(){
-
- return new Promise((resolve,reject)=>{
-
-  const tx=db.transaction("storage","readonly");
-
-  const req=tx.objectStore("storage").get("data");
-
-  req.onsuccess=()=>resolve(req.result);
-
-  req.onerror=()=>reject(req.error);
-
- });
-
-}
-
-function save(){
-
- const data={sites,activeId};
-
- return new Promise((resolve,reject)=>{
-
-  const tx=db.transaction("storage","readwrite");
-
-  tx.objectStore("storage").put(data,"data");
-
-  tx.oncomplete=()=>resolve();
-
-  tx.onerror=()=>reject(tx.error);
-
-  tx.onabort=()=>reject(tx.error);
-
- }).catch(error=>{
-
-  alert("保存できませんでした。端末の空き容量などを確認してください。");
-
-  throw error;
-
- });
-
-}
-
-async function init(){
-
- try{
-
-  db=await openDB();
-
-  const data=await readDB();
-
-  if(data){
-
-   sites=data.sites||[];
-
-   activeId=data.activeId;
-
+function load(key) {
+  try {
+    const data = JSON.parse(localStorage.getItem(key));
+    return Array.isArray(data) ? data : [];
+  } catch {
+    return [];
   }
+}
 
-  if(!sites.length){
+let items = load(STORAGE_KEY);
+let history = load(HISTORY_KEY);
+let currentTab = "glass";
+let editingId = null;
 
-   const id=uid();
+function esc(value) {
+  return String(value ?? "")
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;")
+    .replace(/'/g,"&#39;");
+}
 
-   sites=[{id,name:"新規現場",drawing:null,items:[]}];
-
-   activeId=id;
-
+function persist() {
+  try {
+    localStorage.setItem(STORAGE_KEY,
+      JSON.stringify(items));
+    localStorage.setItem(HISTORY_KEY,
+      JSON.stringify(history));
+  } catch {
+    alert("保存できませんでした。空き容量やSafariの設定を確認してください。");
   }
-
-  if(!current())activeId=sites[0].id;
-
-  render();
-
-  await save();
-
- }catch(e){
-
-  alert("保存機能を初期化できませんでした。Safariの設定を確認してください。");
-
- }
-
 }
 
-function render(){
-
- $("siteSelect").innerHTML=sites.map(s=>
-
- `<option value="${escapeHTML(s.id)}">${escapeHTML(s.name)}</option>`
-
- ).join("");
-
- $("siteSelect").value=activeId;
-
- const site=current();
-
- if(!site)return;
-
- $("pendingCount").textContent=site.items.filter(i=>i.status==="pending").length;
-
- $("partialCount").textContent=site.items.filter(i=>i.status==="partial").length;
-
- $("doneCount").textContent=site.items.filter(i=>i.status==="done").length;
-
- const percent=site.items.length?
-
- Math.round(site.items.filter(i=>i.status==="done").length/site.items.length*100):0;
-
- $("progress").textContent=
-
- `登録建具 ${site.items.length}件 ／ 施工完了率 ${percent}%（建具数基準）`;
-
- renderPlan();
-
- renderList();
-
-}
-
-async function addSite(){
-
- const name=prompt("現場名を入力してください");
-
- if(!name||!name.trim())return;
-
- const id=uid();
-
- sites.push({id,name:name.trim(),drawing:null,items:[]});
-
- activeId=id;
-
- cancelAdd();
-
- resetZoom();
-
- render();
-
- await save();
-
-}
-
-async function renameSite(){
-
- const site=current();
-
- const name=prompt("現場名",site.name);
-
- if(!name||!name.trim())return;
-
- site.name=name.trim();
-
- render();
-
- await save();
-
-}
-
-async function deleteSite(){
-
- const site=current();
-
- if(!confirm(site.name+" を削除しますか？\n図面・写真・寸法も削除されます。"))return;
-
- sites=sites.filter(s=>s.id!==activeId);
-
- if(!sites.length){
-
-  sites.push({id:uid(),name:"新規現場",drawing:null,items:[]});
-
- }
-
- activeId=sites[0].id;
-
- cancelAdd();
-
- render();
-
- await save();
-
-}
-
-async function changeSite(){
-
- activeId=$("siteSelect").value;
-
- cancelAdd();
-
- resetZoom();
-
- render();
-
- await save();
-
-}
-
-function showTab(tab){
-
- $("planSection").classList.toggle("hidden",tab!=="plan");
-
- $("listSection").classList.toggle("hidden",tab!=="list");
-
- $("planTab").classList.toggle("light",tab!=="plan");
-
- $("listTab").classList.toggle("light",tab!=="list");
-
-}
-
-function resizeImage(file,maxSize,quality){
-
- return new Promise((resolve,reject)=>{
-
-  const reader=new FileReader();
-
-  reader.onerror=reject;
-
-  reader.onload=()=>{
-
-   const img=new Image();
-
-   img.onerror=reject;
-
-   img.onload=()=>{
-
-    const scale=Math.min(1,maxSize/Math.max(img.width,img.height));
-
-    const canvas=document.createElement("canvas");
-
-    canvas.width=Math.max(1,Math.round(img.width*scale));
-
-    canvas.height=Math.max(1,Math.round(img.height*scale));
-
-    const ctx=canvas.getContext("2d");
-
-    ctx.fillStyle="#fff";
-
-    ctx.fillRect(0,0,canvas.width,canvas.height);
-
-    ctx.drawImage(img,0,0,canvas.width,canvas.height);
-
-    resolve(canvas.toDataURL("image/jpeg",quality));
-
-   };
-
-   img.src=reader.result;
-
-  };
-
-  reader.readAsDataURL(file);
-
- });
-
-}
-
-async function uploadDrawing(event){
-
- const file=event.target.files[0];
-
- event.target.value="";
-
- if(!file)return;
-
- const site=current();
-
- if(site.drawing&&site.items.some(i=>i.x!==null)){
-
-  if(!confirm("図面を変更しますか？\n既存のマーク位置は解除されます。寸法と写真は残ります。"))return;
-
- }
-
- try{
-
-  const data=await resizeImage(file,4500,.95);
-
-  site.drawing=data;
-
-  site.items.forEach(i=>{i.x=null;i.y=null});
-
-  cancelAdd();
-
-  resetZoom();
-
-  render();
-
-  await save();
-
- }catch(e){
-
-  alert("画像の登録に失敗しました。");
-
- }
-
-}
-
-function renderPlan(){
-
- const site=current();
-
- if(!site)return;
-
- $("plan").classList.toggle("hidden",!site.drawing);
-
- $("emptyDrawing").classList.toggle("hidden",!!site.drawing);
-
- if(site.drawing){
-
-  if($("drawing").getAttribute("src")!==site.drawing){
-
-   $("drawing").src=site.drawing;
-
-  }
-
- }else{
-
-  $("drawing").removeAttribute("src");
-
- }
-
- $("markers").innerHTML="";
-
- site.items.forEach(item=>{
-
-  if(item.x===null||item.y===null)return;
-
-  if(!Number.isFinite(item.x)||!Number.isFinite(item.y))return;
-
-  const button=document.createElement("button");
-
-  button.className="marker "+item.status;
-
-  button.style.left=item.x+"%";
-
-  button.style.top=item.y+"%";
-
-  button.textContent=item.number;
-
-  button.onclick=e=>{
-
-   if(adding)return;
-
-   e.stopPropagation();
-
-   openEditor(item.id);
-
-  };
-
-  $("markers").appendChild(button);
-
- });
-
-}
-
-function zoom(amount){
-
- zoomValue=Math.max(100,Math.min(400,zoomValue+amount));
-
- $("plan").style.width=zoomValue+"%";
-
-}
-
-function resetZoom(){
-
- zoomValue=100;
-
- $("plan").style.width="100%";
-
-}
-
-function startAdd(){
-
- if(!current().drawing){
-
-  alert("先に図面を登録してください。");
-
-  return;
-
- }
-
- moving=false;
-
- pendingDraft=null;
-
- adding=true;
-
- showTab("plan");
-
- $("addMode").classList.remove("hidden");
-
-}
-
-function cancelAdd(){
-
- const previous=moving?pendingDraft:null;
-
- adding=false;
-
- moving=false;
-
- pendingDraft=null;
-
- $("addMode").classList.add("hidden");
-
- if(previous){
-
-  restoreDraft(previous);
-
-  $("modal").classList.remove("hidden");
-
- }
-
-}
-
-function planClick(event){
-
- if(!adding)return;
-
- const rect=$("drawing").getBoundingClientRect();
-
- if(!rect.width||!rect.height)return;
-
- const x=Math.max(0,Math.min(100,(event.clientX-rect.left)/rect.width*100));
-
- const y=Math.max(0,Math.min(100,(event.clientY-rect.top)/rect.height*100));
-
- if(moving&&pendingDraft){
-
-  const draft=pendingDraft;
-
-  adding=false;
-
-  moving=false;
-
-  pendingDraft=null;
-
-  $("addMode").classList.add("hidden");
-
-  restoreDraft(draft);
-
-  draftPosition={x,y};
-
-  $("modal").classList.remove("hidden");
-
- }else{
-
-  adding=false;
-
-  $("addMode").classList.add("hidden");
-
-  openEditor(null,{x,y});
-
- }
-
-}
-
-function openEditor(id=null,position=null){
-
- const item=current().items.find(i=>i.id===id);
-
- editId=item?item.id:null;
-
- draftPhotos=item?[...(item.photos||[])]:[];
-
- draftPosition=position||(item&&item.x!==null?
-
- {x:item.x,y:item.y}:null);
-
- $("editorTitle").textContent=item?"建具詳細・編集":"建具登録";
-
- $("number").value=item?.number||"";
-
- $("place").value=item?.place||"";
-
- $("status").value=item?.status||"pending";
-
- $("innerW").value=item?.innerW||"";
-
- $("innerH").value=item?.innerH||"";
-
- $("glassW").value=item?.glassW||"";
-
- $("glassH").value=item?.glassH||"";
-
- $("glassType").value=item?.glassType||"";
-
- $("quantity").value=item?.quantity||1;
-
- $("memo").value=item?.memo||"";
-
- $("photoInput").value="";
-
- $("deleteButton").classList.toggle("hidden",!item);
-
- renderPhotos();
-
- $("modal").classList.remove("hidden");
-
-}
-
-function closeEditor(){
-
- $("modal").classList.add("hidden");
-
-}
-
-function collectDraft(){
-
- return {
-
- id:editId||uid(),
-
- number:$("number").value.trim(),
-
- place:$("place").value.trim(),
-
- status:$("status").value,
-
- innerW:$("innerW").value,
-
- innerH:$("innerH").value,
-
- glassW:$("glassW").value,
-
- glassH:$("glassH").value,
-
- glassType:$("glassType").value.trim(),
-
- quantity:Number($("quantity").value),
-
- memo:$("memo").value,
-
- photos:[...draftPhotos],
-
- x:draftPosition?.x??null,
-
- y:draftPosition?.y??null
-
- };
-
-}
-
-function restoreDraft(draft){
-
- const fields=[
-
- "number","place","status","innerW","innerH",
-
- "glassW","glassH","glassType","quantity","memo"
-
- ];
-
- fields.forEach(k=>$(k).value=draft[k]??"");
-
- draftPhotos=[...draft.photos];
-
- draftPosition=draft.x!==null?{x:draft.x,y:draft.y}:null;
-
- renderPhotos();
-
-}
-
-function moveMarker(){
-
- if(!current().drawing){
-
-  alert("先に図面を登録してください。");
-
-  return;
-
- }
-
- pendingDraft=collectDraft();
-
- moving=true;
-
- adding=true;
-
- closeEditor();
-
- showTab("plan");
-
- $("addMode").classList.remove("hidden");
-
-}
-
-async function saveEditor(){
-
- const item=collectDraft();
-
- if(!item.number){
-
-  alert("建具番号を入力してください。");
-
-  return;
-
- }
-
- if(!Number.isInteger(item.quantity)||item.quantity<1){
-
-  alert("枚数は1以上の整数で入力してください。");
-
-  return;
-
- }
-
- for(const key of ["innerW","innerH","glassW","glassH"]){
-
-  if(item[key]!==""&&
-
-   (!Number.isFinite(Number(item[key]))||Number(item[key])<=0)){
-
-   alert("寸法は正の数で入力してください。");
-
-   return;
-
-  }
-
- }
-
- const site=current();
-
- const previous=[...site.items];
-
- const index=site.items.findIndex(i=>i.id===editId);
-
- if(index>=0){
-
-  site.items[index]=item;
-
- }else{
-
-  site.items.push(item);
-
- }
-
- try{
-
-  await save();
-
-  closeEditor();
-
-  render();
-
- }catch(e){
-
-  site.items=previous;
-
- }
-
-}
-
-async function deleteItem(){
-
- if(!editId)return;
-
- if(!confirm("この建具を削除しますか？"))return;
-
- const site=current();
-
- const previous=site.items;
-
- site.items=site.items.filter(i=>i.id!==editId);
-
- try{
-
-  await save();
-
-  closeEditor();
-
-  render();
-
- }catch(e){
-
-  site.items=previous;
-
- }
-
-}
-
-async function addPhotos(event){
-
- const files=Array.from(event.target.files);
-
- event.target.value="";
-
- const photos=draftPhotos;
-
- for(const file of files){
-
-  try{
-
-   photos.push(await resizeImage(file,1800,.85));
-
-  }catch(e){
-
-   alert("読み込めない写真がありました。");
-
-  }
-
- }
-
- if(photos===draftPhotos)renderPhotos();
-
-}
-
-function renderPhotos(){
-
- $("photoList").innerHTML="";
-
- draftPhotos.forEach((src,index)=>{
-
-  const box=document.createElement("div");
-
-  box.className="photoBox";
-
-  const img=document.createElement("img");
-
-  img.src=src;
-
-  img.className="photo";
-
-  img.alt="現場写真 "+(index+1);
-
-  const button=document.createElement("button");
-
-  button.className="red";
-
-  button.textContent="写真を削除";
-
-  button.onclick=()=>{
-
-   if(!confirm("この写真を削除しますか？"))return;
-
-   draftPhotos.splice(index,1);
-
-   renderPhotos();
-
-  };
-
-  box.appendChild(img);
-
-  box.appendChild(button);
-
-  $("photoList").appendChild(box);
-
- });
-
-}
-
-function dimension(w,h){
-
- return (w||"－")+" × "+(h||"－");
-
-}
-
-function renderList(){
-
- const site=current();
-
- if(!site)return;
-
- const search=$("search").value.toLowerCase();
-
- const filter=$("filter").value;
-
- const items=site.items.filter(i=>{
-
-  const text=(i.number+" "+i.place).toLowerCase();
-
-  return text.includes(search)&&(filter==="all"||i.status===filter);
-
- });
-
- $("listBody").innerHTML="";
-
- items.forEach(i=>{
-
-  const tr=document.createElement("tr");
-
-  const values=[
-
-   i.number,
-
-   i.place||"－",
-
-   dimension(i.innerW,i.innerH),
-
-   dimension(i.glassW,i.glassH),
-
-   i.glassType||"－",
-
-   i.quantity
-
-  ];
-
-  values.forEach(value=>{
-
-   const td=document.createElement("td");
-
-   td.textContent=value;
-
-   tr.appendChild(td);
-
+function changeTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll(".tab").forEach((el,i)=>{
+    el.classList.toggle("active",
+      Object.keys(categories)[i] === tab);
   });
-
-  const td=document.createElement("td");
-
-  const span=document.createElement("span");
-
-  span.className="status "+i.status;
-
-  span.textContent=statusNames[i.status];
-
-  td.appendChild(span);
-
-  tr.appendChild(td);
-
-  const edit=document.createElement("td");
-
-  const button=document.createElement("button");
-
-  button.textContent="詳細";
-
-  button.className="light";
-
-  button.onclick=()=>openEditor(i.id);
-
-  edit.appendChild(button);
-
-  tr.appendChild(edit);
-
-  $("listBody").appendChild(tr);
-
- });
-
- if(!items.length){
-
-  $("listBody").innerHTML=
-
-  '<tr><td colspan="8">登録データがありません</td></tr>';
-
- }
-
- $("total").textContent=
-
- `表示 ${items.length}件 ／ ガラス合計 ${items.reduce((sum,i)=>sum+Number(i.quantity||0),0)}枚`;
-
+  document.getElementById("search").value = "";
+  render();
 }
 
-function downloadFile(content,name,type){
-
- const blob=new Blob([content],{type});
-
- const url=URL.createObjectURL(blob);
-
- const a=document.createElement("a");
-
- a.href=url;
-
- a.download=name;
-
- document.body.appendChild(a);
-
- a.click();
-
- a.remove();
-
- setTimeout(()=>URL.revokeObjectURL(url),60000);
-
-}
-
-function exportCSV(){
-
- const rows=[
-
- ["建具番号","場所","内寸W","内寸H","原寸W","原寸H","ガラス種類","枚数","施工状況","備考"]
-
- ];
-
- current().items.forEach(i=>{
-
-  rows.push([
-
-   i.number,i.place,i.innerW,i.innerH,
-
-   i.glassW,i.glassH,i.glassType,
-
-   i.quantity,statusNames[i.status],i.memo
-
-  ]);
-
- });
-
- const csv=rows.map(row=>row.map(v=>{
-
-  let value=String(v??"");
-
-  if(/^[=+\-@\t\r]/.test(value))value="'"+value;
-
-  return '"'+value.replace(/"/g,'""')+'"';
-
- }).join(",")).join("\r\n");
-
- downloadFile("\uFEFF"+csv,current().name+"_ガラス寸法.csv",
-
- "text/csv;charset=utf-8");
-
-}
-
-function backup(){
-
- const content=JSON.stringify({
-
- version:1,sites,activeId
-
- });
-
- downloadFile(content,"現場状況バックアップ.json","application/json");
-
-}
-
-async function restore(event){
-
- const file=event.target.files[0];
-
- event.target.value="";
-
- if(!file)return;
-
- try{
-
-  const data=JSON.parse(await file.text());
-
-  if(!Array.isArray(data.sites)||!data.sites.length){
-
-   throw new Error("invalid");
-
+function itemName(item) {
+  if(item.cat === "glass") {
+    return item.kind;
   }
+  if(item.cat === "silicone") {
+    return item.maker + " " + item.model;
+  }
+  if(item.cat === "square") {
+    return item.w + " × " + item.h + " mm";
+  }
+  return "φ" + item.diameter + " mm";
+}
 
-  const valid=data.sites.every(s=>
+function itemSpec(item) {
+  if(item.cat === "glass") {
+    return "t" + item.thickness + " / "
+      + item.w + " × " + item.h + " mm";
+  }
+  if(item.cat === "silicone") {
+    return "色：" + item.color;
+  }
+  return categories[item.cat].name;
+}
 
-   typeof s.id==="string"&&
+function isLow(item) {
+  return item.qty <= item.min;
+}
 
-   typeof s.name==="string"&&
+function render() {
+  const group = items.filter(
+    x => x.cat === currentTab);
 
-   Array.isArray(s.items)&&
+  document.getElementById("total").textContent =
+    group.length;
 
-   s.items.every(i=>
+  document.getElementById("lowCount").textContent =
+    group.filter(isLow).length;
 
-    typeof i.id==="string"&&
+  const query = document.getElementById("search")
+    .value.toLowerCase();
 
-    typeof i.number==="string"&&
-
-    Object.hasOwn(statusNames,i.status)&&
-
-    Number.isInteger(Number(i.quantity))&&
-
-    Number(i.quantity)>0&&
-
-    Array.isArray(i.photos)
-
-   )
-
+  const filtered = group.filter(item =>
+    (itemName(item) + " " + itemSpec(item)
+      + " " + (item.location || ""))
+      .toLowerCase().includes(query)
   );
 
-  if(!valid)throw new Error("invalid");
+  const list = document.getElementById("list");
 
-  if(!confirm("現在のデータをバックアップの内容に置き換えますか？"))return;
-
-  const previousSites=sites;
-
-  const previousId=activeId;
-
-  sites=data.sites;
-
-  activeId=data.activeId;
-
-  if(!current())activeId=sites[0].id;
-
-  try{
-
-   await save();
-
-   cancelAdd();
-
-   render();
-
-   alert("データを復元しました。");
-
-  }catch(e){
-
-   sites=previousSites;
-
-   activeId=previousId;
-
-   render();
-
+  if(!filtered.length) {
+    list.innerHTML =
+      '<div class="empty">材料がありません</div>';
+    return;
   }
 
- }catch(e){
-
-  alert("バックアップファイルを読み込めませんでした。");
-
- }
-
+  list.innerHTML = filtered.map(item => `
+    <div class="item ${isLow(item)?"low":""}">
+      <div class="item-top">
+        <div>
+          <div class="item-name">
+            ${esc(itemName(item))}
+          </div>
+          <div class="spec">
+            ${esc(itemSpec(item))}
+          </div>
+          ${item.location ?
+          `<div class="spec">
+            保管場所：${esc(item.location)}
+          </div>` : ""}
+          ${isLow(item)?
+          `<div class="warning">
+            ${item.qty===0?"在庫切れ":"発注推奨"}
+          </div>`:""}
+        </div>
+        <button class="edit"
+          onclick="openEditor('${item.id}')">
+          編集
+        </button>
+      </div>
+      <div class="controls">
+        <button class="minus"
+          onclick="adjust('${item.id}',-1)">−</button>
+        <button class="qty ${isLow(item)?"red":""}"
+          onclick="directInput('${item.id}')">
+          <strong>${item.qty}</strong>
+          <small>${categories[item.cat].unit}</small>
+        </button>
+        <button class="plus"
+          onclick="adjust('${item.id}',1)">＋</button>
+      </div>
+    </div>
+  `).join("");
 }
 
-init();
+function field(id,label,value="",type="text") {
+  return `
+    <label>${label}</label>
+    <input id="${id}" type="${type}"
+      ${type==="number"?
+      'min="0.1" step="any" inputmode="decimal"':""}
+      value="${esc(value)}">
+  `;
+}
 
+function openEditor(id=null) {
+  editingId = id;
+  const item = items.find(x=>x.id===id)||{};
+
+  document.getElementById("editorTitle")
+    .textContent = categories[currentTab].name
+      + (id?" 編集":" 登録");
+
+  let html = "";
+
+  if(currentTab==="glass") {
+    html += field("kind","ガラス品種",item.kind);
+    html += field("thickness","厚さ（mm）",
+      item.thickness,"number");
+    html += field("w","W（mm）",item.w,"number");
+    html += field("h","H（mm）",item.h,"number");
+  }
+
+  if(currentTab==="silicone") {
+    html += field("maker","メーカー",item.maker);
+    html += field("model","品番",item.model);
+    html += field("color","色",item.color);
+  }
+
+  if(currentTab==="square") {
+    html += field("w","横寸法（mm）",
+      item.w,"number");
+    html += field("h","縦寸法（mm）",
+      item.h,"number");
+  }
+
+  if(currentTab==="round") {
+    html += field("diameter","直径 φ（mm）",
+      item.diameter,"number");
+  }
+
+  document.getElementById("fields").innerHTML = html;
+  document.getElementById("quantity").value =
+    item.qty ?? 0;
+  document.getElementById("minimum").value =
+    item.min ?? (currentTab==="silicone"?10:2);
+  document.getElementById("location").value =
+    item.location ?? "";
+
+  document.getElementById("deleteButton")
+    .style.display = id?"block":"none";
+
+  document.getElementById("editor")
+    .style.display = "flex";
+}
+
+function getValue(id) {
+  return document.getElementById(id).value.trim();
+}
+
+function validCount(value) {
+  return value !== "" &&
+    Number.isSafeInteger(Number(value)) &&
+    Number(value)>=0;
+}
+
+function saveItem() {
+  const q = getValue("quantity");
+  const m = getValue("minimum");
+
+  if(!validCount(q)||!validCount(m)) {
+    alert("数量と発注基準数は0以上の整数で入力してください。");
+    return;
+  }
+
+  const old = items.find(x=>x.id===editingId);
+
+  const item = {
+    id: editingId || (
+      Date.now().toString(36) +
+      Math.random().toString(36).slice(2,9)
+    ),
+    cat: currentTab,
+    qty: Number(q),
+    min: Number(m),
+    location: getValue("location")
+  };
+
+  const ids = {
+    glass:["kind","thickness","w","h"],
+    silicone:["maker","model","color"],
+    square:["w","h"],
+    round:["diameter"]
+  };
+
+  for(const key of ids[currentTab]) {
+    item[key] = getValue(key);
+
+    if(!item[key]) {
+      alert("必要な項目を入力してください。");
+      return;
+    }
+
+    if(["thickness","w","h","diameter"]
+      .includes(key)) {
+      if(!Number.isFinite(Number(item[key]))
+        || Number(item[key])<=0) {
+        alert("寸法は0より大きい数値を入力してください。");
+        return;
+      }
+      item[key] = String(Number(item[key]));
+    }
+  }
+
+  if(old) {
+    items = items.map(x =>
+      x.id===editingId?item:x);
+
+    if(item.qty!==old.qty) {
+      record(item,item.qty-old.qty);
+    }
+  } else {
+    items.push(item);
+    record(item,item.qty,"新規登録");
+  }
+
+  persist();
+  closeModal("editor");
+  render();
+}
+
+function record(item,delta,action="") {
+  history.unshift({
+    date: new Date().toLocaleString("ja-JP"),
+    name: categories[item.cat].name
+      + " / " + itemName(item)
+      + " / " + itemSpec(item),
+    delta,
+    qty: item.qty,
+    unit: categories[item.cat].unit,
+    action
+  });
+
+  history = history.slice(0,1000);
+}
+
+function adjust(id,delta) {
+  const item = items.find(x=>x.id===id);
+  if(!item) return;
+
+  const next = Math.max(0,item.qty+delta);
+
+  if(next===item.qty) return;
+
+  const change = next-item.qty;
+  item.qty = next;
+
+  record(item,change);
+  persist();
+  render();
+}
+
+function directInput(id) {
+  const item = items.find(x=>x.id===id);
+  if(!item) return;
+
+  const value = prompt(
+    "現在の在庫数を入力（"
+    + categories[item.cat].unit + "）",
+    item.qty
+  );
+
+  if(value===null) return;
+
+  if(!validCount(value.trim())) {
+    alert("0以上の整数を入力してください。");
+    return;
+  }
+
+  adjust(id,Number(value)-item.qty);
+}
+
+function deleteItem() {
+  const item = items.find(x=>x.id===editingId);
+  if(!item) return;
+
+  if(!confirm(itemName(item)
+    + " を削除しますか？")) return;
+
+  record(item,-item.qty,"材料削除");
+
+  items = items.filter(
+    x=>x.id!==editingId);
+
+  persist();
+  closeModal("editor");
+  render();
+}
+
+function closeModal(id) {
+  document.getElementById(id)
+    .style.display = "none";
+}
+
+function showViewer(title,html) {
+  document.getElementById("viewerTitle")
+    .textContent = title;
+  document.getElementById("viewerContent")
+    .innerHTML = html;
+  document.getElementById("viewer")
+    .style.display = "flex";
+}
+
+function showOrders() {
+  const low = items.filter(isLow);
+
+  showViewer("発注リスト（全材料）",
+    low.length ? low.map(item=>`
+      <div class="history-row">
+        <b>${categories[item.cat].name}</b><br>
+        ${esc(itemName(item))}<br>
+        ${esc(itemSpec(item))}<br>
+        <span class="red">
+          残り ${item.qty}
+          ${categories[item.cat].unit}
+        </span><br>
+        <small>発注基準：${item.min}</small>
+      </div>
+    `).join("") :
+    '<div class="empty">在庫不足はありません</div>'
+  );
+}
+
+function showHistory() {
+  showViewer("入出庫履歴",
+    history.length ? history.map(h=>`
+      <div class="history-row">
+        <small>${esc(h.date)}</small><br>
+        <b>${esc(h.name)}</b><br>
+        ${h.action ? esc(h.action) :
+          h.delta>0?"入庫":"出庫"}：
+        ${h.delta>0?"+":""}${h.delta}
+        ${esc(h.unit)}<br>
+        残り：${h.qty}${esc(h.unit)}
+      </div>
+    `).join("") :
+    '<div class="empty">履歴はありません</div>'
+  );
+}
+
+function backup() {
+  const data = {
+    app:"glass-stock",
+    version:1,
+    items,
+    history
+  };
+
+  const blob = new Blob(
+    [JSON.stringify(data,null,2)],
+    {type:"application/json"}
+  );
+
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "材料在庫_"
+    + new Date().toISOString().slice(0,10)
+    + ".json";
+
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+async function restore(event) {
+  const file = event.target.files[0];
+  if(!file) return;
+
+  try {
+    const data = JSON.parse(await file.text());
+
+    if(data.app!=="glass-stock"
+      || data.version!==1
+      || !Array.isArray(data.items)
+      || !Array.isArray(data.history)) {
+      throw new Error("invalid");
+    }
+
+    const required = {
+      glass:["kind","thickness","w","h"],
+      silicone:["maker","model","color"],
+      square:["w","h"],
+      round:["diameter"]
+    };
+
+    const valid = data.items.every(x=>
+      x && Object.hasOwn(categories,x.cat)
+      && typeof x.id==="string"
+      && /^[a-z0-9]+$/i.test(x.id)
+      && Number.isSafeInteger(x.qty)
+      && x.qty>=0
+      && Number.isSafeInteger(x.min)
+      && x.min>=0
+      && required[x.cat].every(k=>
+        typeof x[k]==="string" && x[k].trim())
+    );
+
+    const unique = new Set(
+      data.items.map(x=>x.id)
+    ).size === data.items.length;
+
+    const validHistory = data.history.every(h=>
+      h && typeof h.date==="string"
+      && typeof h.name==="string"
+      && typeof h.unit==="string"
+      && Number.isSafeInteger(h.delta)
+      && Number.isSafeInteger(h.qty)
+      && h.qty>=0
+    );
+
+    if(!valid||!unique||!validHistory) {
+      throw new Error("invalid");
+    }
+
+    if(!confirm("現在の在庫データを上書きして復元しますか？")) {
+      return;
+    }
+
+    items = data.items;
+    history = data.history.slice(0,1000);
+    persist();
+    render();
+
+    alert("データを復元しました。");
+
+  } catch {
+    alert("バックアップファイルを読み込めません。");
+  } finally {
+    event.target.value = "";
+  }
+}
+
+render();
 </script>
-
 </body>
-
 </html>
